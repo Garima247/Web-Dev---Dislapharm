@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellStart - ChronoNAD+</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: #0057a6;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Cabin', sans-serif;
+            font-weight: 700;
+            color: #002f5c;
+            margin-bottom: 15px;
+        }
+        
+        .marketing-header {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #002f5c;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background-color: #003d7a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: #002f5c;
+            border: 2px solid #002f5c;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #002f5c;
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f9ff 0%, #e6f0ff 100%);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(0, 87, 166, 0.1);
+            z-index: 0;
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -70px;
+            left: -70px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(0, 47, 92, 0.1);
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero .subtext {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Company logo - SVG */
+        .company-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background-color: #002f5c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            text-align: center;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .product-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 47, 92, 0.1);
+        }
+        
+        /* Benefits Section */
+        .benefits {
+            padding: 80px 0;
+            background-color: #f5f9ff;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 47, 92, 0.05);
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background-color: rgba(0, 87, 166, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Science Section */
+        .science {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .science-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .science-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .science-visual {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .chart-container {
+            background-color: #f5f9ff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 47, 92, 0.05);
+        }
+        
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 250px;
+            margin-top: 20px;
+        }
+        
+        .bar {
+            width: 80px;
+            background-color: #0057a6;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: height 1s ease;
+        }
+        
+        .bar.combined {
+            background-color: #002f5c;
+            height: 180px;
+        }
+        
+        .bar.alone {
+            background-color: #5d9cec;
+            height: 100px;
+        }
+        
+        .bar-label {
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .citation {
+            font-size: 14px;
+            font-style: italic;
+            margin-top: 20px;
+            text-align: right;
+        }
+        
+        /* Ingredients Section */
+        .ingredients {
+            padding: 80px 0;
+            background-color: #f5f9ff;
+        }
+        
+        .ingredients-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .ingredient-card {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 47, 92, 0.05);
+            text-align: center;
+        }
+        
+        .ingredient-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background-color: rgba(0, 87, 166, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Lifestyle Section */
+        .lifestyle {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .lifestyle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .lifestyle-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 47, 92, 0.1);
+            height: 300px;
+        }
+        
+        .lifestyle-card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 47, 92, 0.8), transparent);
+            color: white;
+            padding: 20px;
+        }
+        
+        /* Testimonial Section */
+        .testimonials {
+            padding: 80px 0;
+            background-color: #f5f9ff;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 47, 92, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #002f5c;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #002f5c 0%, #004080 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn-light {
+            background-color: white;
+            color: #002f5c;
+        }
+        
+        .btn-light:hover {
+            background-color: #f0f0f0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #002f5c;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtext {
+                font-size: 1.2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="company-logo">CellStart</div>
+                <h1>Unlock Your Potential</h1>
+                <p class="subtext">The key to a more vibrant you lies in your cells. Restore your cellular energy and vitality with ChronoNAD+.</p>
+                <a href="#" class="btn">Discover The Formula</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="marketing-header">Why Is NAD+ Your Cellular Fuel?</h2>
+                    <p>As we age, our NAD+ levels naturally decline, impacting our cellular health and energy. This decline is one of the key factors in the aging process, affecting everything from our metabolism to our cognitive function.</p>
+                    <p>CellStart is pioneering the science of cellular rejuvenation with our flagship product, ChronoNAD+. This innovative dietary supplement is taken once a day and is specifically designed to restore your body's NAD+ levels.</p>
+                    <p>Our mission at CellStart is to help you feel more vibrant and energized by addressing cellular health at its core. With ChronoNAD+, you're not just supplementing – you're rejuvenating your body from the inside out.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                <div class="about-image">
+                    <svg class="product-image" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="400" fill="#f0f7ff" rx="15"/>
+                        <circle cx="200" cy="150" r="60" fill="#002f5c"/>
+                        <text x="200" y="160" font-family="Arial" font-size="18" font-weight="bold" fill="white" text-anchor="middle">ChronoNAD+</text>
+                        <rect x="150" y="230" width="100" height="120" fill="#0057a6" rx="10"/>
+                        <rect x="170" y="250" width="60" height="10" fill="white" opacity="0.7"/>
+                        <rect x="170" y="270" width="60" height="10" fill="white" opacity="0.7"/>
+                        <rect x="170" y="290" width="60" height="10" fill="white" opacity="0.7"/>
+                        <rect x="170" y="310" width="60" height="10" fill="white" opacity="0.7"/>
+                        <text x="200" y="380" font-family="Arial" font-size="14" fill="#002f5c" text-anchor="middle">Premium Cellular Supplement</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="marketing-header">The Science of Cellular Rejuvenation</h2>
+                <p>ChronoNAD+ works at the cellular level to restore your body's natural vitality and energy.</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7V12C2 16.5 4.23 20.68 7.62 23.15L12 24L16.38 23.15C19.77 20.68 22 16.5 22 12V7L12 2Z" stroke="#002f5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 11V15" stroke="#002f5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 7H12.01" stroke="#002f5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Enhanced Cellular Health</h3>
+                    <p>ChronoNAD+ supports your body's natural defense mechanisms at the cellular level, promoting overall wellness and resilience against environmental stressors.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#002f5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Increased Energy</h3>
+                    <p>Feel more vibrant and energized throughout the day as your cells regain their youthful function. Say goodbye to midday fatigue and hello to sustained vitality.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 8V12L15 15" stroke="#002f5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2Z" stroke="#002f5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Longevity Support</h3>
+                    <p>Activates "longevity" genes that help protect against age-related decline and support healthy aging. Invest in your future self with daily cellular support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Science Section -->
+    <section class="science">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="marketing-header">The 1.7x Advantage</h2>
+                <p>Research shows that combining NAD+ with Resveratrol can boost NAD+ levels in our body up to 1.7x higher than using NAD+ alone.</p>
+            </div>
+            
+            <div class="science-content">
+                <div class="science-text">
+                    <h3>How They Work Together</h3>
+                    <p>Our unique formula combines NAD+ with Resveratrol to create a powerful synergy that enhances cellular health and defense.</p>
+                    <p>Resveratrol activates "longevity" genes while boosting NAD+'s function, creating a comprehensive approach to cellular wellness.</p>
+                    <p>Together, these ingredients work to:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Increase NAD+ in key tissues by up to 1.7x</li>
+                        <li>Activate "longevity" genes for cellular protection</li>
+                        <li>Boost NAD+'s effectiveness for maximum results</li>
+                        <li>Enhance cellular health & defense mechanisms</li>
+                    </ul>
+                    <p class="citation">Source: Jiang et al., Pharmacology Research & Perspectives, 2022</p>
+                </div>
+                
+                <div class="science-visual">
+                    <div class="chart-container">
+                        <h3>Increase in NAD+ in Key Tissues</h3>
+                        <div class="bar-chart">
+                            <div class="bar alone">
+                                <div class="bar-value">100%</div>
+                                <div class="bar-label">NAD+ Alone</div>
+                            </div>
+                            <div class="bar combined">
+                                <div class="bar-value">180%</div>
+                                <div class="bar-label">NAD+ with Resveratrol</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredients Section -->
+    <section class="ingredients">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="marketing-header">Powerful Ingredients, Powerful Results</h2>
+                <p>Our scientifically-formulated blend combines cutting-edge ingredients for maximum cellular rejuvenation.</p>
+            </div>
+            
+            <div class="ingredients-content">
+                <div class="ingredient-card">
+                    <div class="ingredient-icon">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7V12C2 16.5 4.23 20.68 7.62 23.15L12 24L16.38 23.15C19.77 20.68 22 16.5 22 12V7L12 2Z" stroke="#002f5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>NAD+</h3>
+                    <p>The essential coenzyme that fuels cellular energy production and DNA repair. As we age, NAD+ levels decline, but our formula helps restore them to youthful levels.</p>
+                </div>
+                
+                <div class="ingredient-card">
+                    <div class="ingredient-icon">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7V12C2 16.5 4.23 20.68 7.62 23.15L12 24L16.38 23.15C19.77 20.68 22 16.5 22 12V7L12 2Z" stroke="#002f5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Resveratrol</h3>
+                    <p>A powerful antioxidant found in red wine and certain plants that activates longevity genes and enhances the effectiveness of NAD+ in the body.</p>
+                </div>
+                
+                <div class="ingredient-card">
+                    <div class="ingredient-icon">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7V12C2 16.5 4.23 20.68 7.62 23.15L12 24L16.38 23.15C19.77 20.68 22 16.5 22 12V7L12 2Z" stroke="#002f5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Chrono-Release Technology</h3>
+                    <p>Our proprietary time-release system ensures optimal absorption throughout the day, maximizing the benefits of each ingredient.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lifestyle Section -->
+    <section class="lifestyle">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="marketing-header">Join the Cellular Revolution</h2>
+                <p>Real people, real results. See how ChronoNAD+ is transforming lives across the globe.</p>
+            </div>
+            
+            <div class="lifestyle-grid">
+                <div class="lifestyle-card">
+                    <svg width="100%" height="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="300" fill="#e6f0ff"/>
+                        <circle cx="150" cy="120" r="40" fill="#fdbcb4"/>
+                        <path d="M110 160 Q150 140 190 160 L190 250 Q150 270 110 250 Z" fill="#0057a6"/>
+                        <circle cx="130" cy="110" r="5" fill="#002f5c"/>
+                        <circle cx="170" cy="110" r="5" fill="#002f5c"/>
+                        <path d="M140 130 Q150 140 160 130" stroke="#002f5c" stroke-width="2" fill="none"/>
+                    </svg>
+                    <div class="lifestyle-card-content">
+                        <h3>Sarah, 42</h3>
+                        <p>Marketing Executive</p>
+                    </div>
+                </div>
+                
+                <div class="lifestyle-card">
+                    <svg width="100%" height="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="300" fill="#e6f0ff"/>
+                        <circle cx="150" cy="120" r="40" fill="#fdbcb4"/>
+                        <path d="M110 160 Q150 140 190 160 L190 250 Q150 270 110 250 Z" fill="#002f5c"/>
+                        <circle cx="130" cy="110" r="5" fill="#002f5c"/>
+                        <circle cx="170" cy="110" r="5" fill="#002f5c"/>
+                        <path d="M140 130 Q150 140 160 130" stroke="#002f5c" stroke-width="2" fill="none"/>
+                        <rect x="110" y="90" width="80" height="40" fill="#333" rx="5"/>
+                    </svg>
+                    <div class="lifestyle-card-content">
+                        <h3>Michael, 38</h3>
+                        <p>Software Developer</p>
+                    </div>
+                </div>
+                
+                <div class="lifestyle-card">
+                    <svg width="100%" height="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="300" fill="#e6f0ff"/>
+                        <circle cx="150" cy="120" r="40" fill="#a67c52"/>
+                        <path d="M110 160 Q150 140 190 160 L190 250 Q150 270 110 250 Z" fill="#0057a6"/>
+                        <circle cx="130" cy="110" r="5" fill="#002f5c"/>
+                        <circle cx="170" cy="110" r="5" fill="#002f5c"/>
+                        <path d="M140 130 Q150 140 160 130" stroke="#002f5c" stroke-width="2" fill="none"/>
+                        <path d="M110 80 Q150 60 190 80" stroke="#333" stroke-width="3" fill="none"/>
+                    </svg>
+                    <div class="lifestyle-card-content">
+                        <h3>Jamal, 45</h3>
+                        <p>Personal Trainer</p>
+                    </div>
+                </div>
+                
+                <div class="lifestyle-card">
+                    <svg width="100%" height="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="300" fill="#e6f0ff"/>
+                        <circle cx="150" cy="120" r="40" fill="#fdbcb4"/>
+                        <path d="M110 160 Q150 140 190 160 L190 250 Q150 270 110 250 Z" fill="#0057a6"/>
+                        <circle cx="130" cy="110" r="5" fill="#002f5c"/>
+                        <circle cx="170" cy="110" r="5" fill="#002f5c"/>
+                        <path d="M140 130 Q150 140 160 130" stroke="#002f5c" stroke-width="2" fill="none"/>
+                        <path d="M110 90 L190 90" stroke="#8b4513" stroke-width="4"/>
+                        <circle cx="150" cy="70" r="20" fill="#8b4513"/>
+                    </svg>
+                    <div class="lifestyle-card-content">
+                        <h3>Emma, 50</h3>
+                        <p>Yoga Instructor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="marketing-header">What Our Customers Say</h2>
+                <p>Real experiences from real people who have transformed their cellular health with ChronoNAD+.</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-content">"I've been taking ChronoNAD+ for three months now, and the difference is incredible. My energy levels are through the roof, and I feel more focused than I have in years. It's like I've turned back the clock!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JD</div>
+                    <div>
+                        <h4>James D.</h4>
+                        <p>ChronoNAD+ user for 3 months</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-content">"As a busy professional, I was constantly feeling drained. Since starting ChronoNAD+, I've noticed a significant improvement in my energy and overall well-being. I can't imagine my routine without it now."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SL</div>
+                    <div>
+                        <h4>Sarah L.</h4>
+                        <p>ChronoNAD+ user for 6 months</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Cellular Health?</h2>
+            <p>Join thousands of satisfied customers who have unlocked their potential with ChronoNAD+. Start your journey to a more vibrant you today.</p>
+            <a href="#" class="btn btn-light">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 CellStart. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
